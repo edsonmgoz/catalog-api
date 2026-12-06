@@ -7,6 +7,8 @@ se adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Added
 
 - CRUD de productos en `/api/products`.
@@ -14,3 +16,6 @@ se adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 - Validación de entrada y errores en formato RFC 9457.
 - Swagger UI en `/swagger-ui.html` y especificación OpenAPI en `/api-docs`.
 - Pruebas del controlador y del servicio.
+
+[Unreleased]: https://github.com/edsonmgoz/catalog-api/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/edsonmgoz/catalog-api/releases/tag/v0.1.0
