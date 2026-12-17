@@ -7,6 +7,22 @@ se adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- Spring Boot Actuator con el endpoint `/actuator/health` y los grupos `liveness` y `readiness`;
+  `readiness` incluye la conexión a la base de datos.
+- `compose.yaml` para levantar la API y PostgreSQL con Docker Compose, con la configuración en un
+  archivo `.env`.
+- `.env.example` con las variables que necesita `compose.yaml`.
+- `curl` en la imagen, para el healthcheck del contenedor.
+
+### Changed
+
+- El README describe la ejecución con Docker Compose y los endpoints de salud.
+- `.dockerignore` excluye el archivo `.env` del contexto de build.
+
 ## [0.2.0] - 2026-12-11
 
 ### Added
@@ -36,6 +52,7 @@ se adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 - Swagger UI en `/swagger-ui.html` y especificación OpenAPI en `/api-docs`.
 - Pruebas del controlador y del servicio.
 
-[Unreleased]: https://github.com/edsonmgoz/catalog-api/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/edsonmgoz/catalog-api/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/edsonmgoz/catalog-api/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/edsonmgoz/catalog-api/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/edsonmgoz/catalog-api/releases/tag/v0.1.0

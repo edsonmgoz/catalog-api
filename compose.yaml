@@ -1,0 +1,31 @@
+name: catalog
+
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: ${DB_NAME:?falta DB_NAME en el archivo .env}
+      POSTGRES_USER: ${DB_USER:?falta DB_USER en el archivo .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?falta DB_PASSWORD en el archivo .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - backend
+
+  api:
+    image: edsonmgoz/catalog-api:0.3.0
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:?falta DB_NAME en el archivo .env}
+      DB_USER: ${DB_USER:?falta DB_USER en el archivo .env}
+      DB_PASSWORD: ${DB_PASSWORD:?falta DB_PASSWORD en el archivo .env}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    networks:
+      - backend
+
+volumes:
+  pgdata:
+
+networks:
+  backend:
